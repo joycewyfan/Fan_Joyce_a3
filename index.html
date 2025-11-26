@@ -1,23 +1,531 @@
 <!DOCTYPE html>
-<style>
-  /* netnet default bg */
-  body {
-    margin: 0;
-    background-image: linear-gradient(#515199a8 2px, transparent 1px),
-      linear-gradient(90deg, #515199a8 2px, transparent 1px);
-    background-size: 50px 50px;
-    position: relative;
-    z-index: 1;
-    overflow: hidden;
-  }
-
-  body::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 100vw;
-    height: 100vh;
-    background: linear-gradient(0deg, #c76ebca8, #515199a8);
-  }
-</style>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Fan Club - Food Edition</title>
+  <style>
+    @font-face {
+      font-family: 'NicoMoji';
+      src: local('Arial');
+      font-weight: 400;
+    }
     
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background: #f2f2f2;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 1440px;
+      margin: 0 auto;
+      position: relative;
+      background: #f2f2f2;
+    }
+
+    /* Header */
+    .header {
+      background: #ffffff;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-title {
+      font-size: 45px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: #333333;
+    }
+
+    .logo-subtitle {
+      font-size: 22px;
+      color: #333333;
+      margin-top: -10px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 0;
+      align-items: center;
+    }
+
+    .nav a {
+      color: #7e7e7e;
+      text-decoration: none;
+      font-size: 22px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      height: 52px;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 810px;
+      background: url("IMG_2682.JPG") center/cover;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding-left: 120px;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 632px;
+    }
+
+    .hero h1 {
+      font-size: 96px;
+      color: #f2f2f2;
+      font-weight: 400;
+      line-height: 92px;
+      margin-bottom: 30px;
+      font-family: 'Georgia', serif;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      color: #f2f2f2;
+      font-weight: 400;
+      line-height: 52px;
+      margin-bottom: 40px;
+    }
+
+    .hero p {
+      font-size: 24px;
+      color: #f2f2f2;
+      line-height: 40px;
+      margin-bottom: 50px;
+    }
+
+    .btn {
+      background: #b9a590;
+      color: #333333;
+      padding: 15px 50px;
+      border-radius: 20px;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 700;
+      font-size: 22px;
+      font-family: 'Arial', sans-serif;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* Featured Reviews Section */
+    .featured-section {
+      padding: 120px 0;
+      background: white;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 64px;
+      text-align: center;
+      color: #333333;
+      font-weight: 400;
+      margin-bottom: 80px;
+      font-family: 'Georgia', serif;
+    }
+
+    .featured-layout {
+      position: relative;
+      height: 725px;
+    }
+
+    .featured-left {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 526px;
+      height: 725px;
+    }
+
+    .featured-left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .featured-right-top {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 520px;
+      height: 377px;
+    }
+
+    .featured-right-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .featured-right-bottom {
+      position: absolute;
+      right: 58px;
+      bottom: 0;
+      width: 622px;
+      height: 385px;
+    }
+
+    .featured-right-bottom img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .see-more-btn {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -100px;
+    }
+
+    /* Top Picks Section */
+    .top-picks-section {
+      background: #87a280;
+      padding: 80px 120px 120px;
+      position: relative;
+    }
+
+    .top-picks-title {
+      font-size: 64px;
+      color: #333333;
+      font-weight: 400;
+      margin-bottom: 60px;
+      font-family: 'Georgia', serif;
+    }
+
+    .picks-grid {
+      display: flex;
+      gap: 60px;
+      justify-content: flex-start;
+    }
+
+    .pick-card {
+      width: 360px;
+      height: 360px;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .pick-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pick-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pick-title {
+      font-size: 40px;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+      background: #b9a590;
+      padding: 80px 120px;
+      position: relative;
+    }
+
+    .gallery-grid {
+      display: flex;
+      gap: 67px;
+      margin-bottom: 60px;
+    }
+
+    .gallery-item {
+      width: 250px;
+      height: 250px;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .contact-btn-wrapper {
+      text-align: center;
+    }
+
+    .btn-beige {
+      background: #e6dac6;
+    }
+
+    /* Footer */
+    .footer {
+      background: #333333;
+      padding: 80px 120px 60px;
+      color: #ffffff;
+    }
+
+    .footer-content {
+      display: flex;
+      gap: 80px;
+      margin-bottom: 60px;
+    }
+
+    .footer-logo {
+      flex: 1;
+    }
+
+    .footer-logo-title {
+      font-size: 45px;
+      font-family: 'Georgia', serif;
+      margin-bottom: 5px;
+    }
+
+    .footer-logo-subtitle {
+      font-size: 22px;
+    }
+
+    .footer-column {
+      flex: 0 0 200px;
+    }
+
+    .footer-column h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 3px;
+    }
+
+    .footer-links a {
+      color: #ffffff;
+      text-decoration: underline;
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .newsletter {
+      flex: 1;
+      max-width: 310px;
+    }
+
+    .newsletter h3 {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 36px;
+      margin-bottom: 15px;
+    }
+
+    .newsletter input {
+      width: 100%;
+      height: 66px;
+      padding: 0 15px;
+      font-size: 22px;
+      margin-bottom: 16px;
+      border: none;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .newsletter input::placeholder {
+      color: #d8d8d8;
+    }
+
+    .newsletter button {
+      background: #e6dac6;
+      color: #333333;
+      border: none;
+      border-radius: 20px;
+      padding: 12px 45px;
+      font-size: 22px;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+    }
+
+    @media (max-width: 1440px) {
+      .container {
+        width: 100%;
+      }
+      
+      .picks-grid {
+        flex-wrap: wrap;
+      }
+      
+      .gallery-grid {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-title">The Fan Club</div>
+        <div class="logo-subtitle">Food Edition</div>
+      </div>
+      <nav class="nav">
+        <a href="#reviews">Food Review</a>
+        <a href="#picks">Top Picks</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Hi I'm Joyce Fan</h1>
+        <h2>Food Explorer, Photographer, Learner</h2>
+        <p>I'm on a mission to taste, explore, and share the best eats around the world. From cozy cafés to hidden gems, join me on my food adventures!</p>
+        <a href="#about" class="btn">About Me</a>
+      </div>
+    </section>
+
+    <!-- Featured Reviews -->
+    <section id="reviews" class="featured-section">
+      <h2 class="section-title">Featured Reviews</h2>
+      <div class="featured-layout">
+        <div class="featured-left">
+          <img src="IMG_2394.JPG" alt="Featured food">
+        </div>
+        <div class="featured-right-top">
+          <img src="P1160987.JPG" alt="Featured dish">
+        </div>
+        <div class="featured-right-bottom">
+          <img src="9ADC1A98-473D-4862-8A08-1AC2E15CE051.JPG" alt="Featured meal">
+        </div>
+      </div>
+      <div class="see-more-btn">
+        <a href="#" class="btn">See More</a>
+      </div>
+    </section>
+
+    <!-- Top Picks -->
+    <section id="picks" class="top-picks-section">
+      <h2 class="top-picks-title">My Top Picks</h2>
+      <div class="picks-grid">
+        <div class="pick-card">
+          <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80" alt="Drinks">
+          <div class="pick-overlay">
+            <div class="pick-title">Drinks</div>
+          </div>
+        </div>
+        <div class="pick-card">
+          <img src="https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=600&q=80" alt="Snacks">
+          <div class="pick-overlay">
+            <div class="pick-title">Snacks</div>
+          </div>
+        </div>
+        <div class="pick-card">
+          <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80" alt="Food">
+          <div class="pick-overlay">
+            <div class="pick-title">Food</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="about" class="gallery-section">
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt="Gallery 1">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?w=400&q=80" alt="Gallery 2">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&q=80" alt="Gallery 3">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=400&q=80" alt="Gallery 4">
+        </div>
+      </div>
+      <div class="contact-btn-wrapper">
+        <a href="#contact" class="btn btn-beige">Contact Me</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <div class="footer-logo-title">The Fan Club</div>
+          <div class="footer-logo-subtitle">Food Edition</div>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#reviews">Food Review</a></li>
+            <li><a href="#picks">My Top Picks</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Follow Me</h3>
+          <ul class="footer-links">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+        
+        <div class="newsletter">
+          <h3>Updates? News? Sign up with your email.</h3>
+          <input type="email" placeholder="Email Address">
+          <button>Sign Up</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
